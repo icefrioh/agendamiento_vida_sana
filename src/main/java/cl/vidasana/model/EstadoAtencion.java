@@ -2,6 +2,8 @@ package cl.vidasana.model;
 
 public enum EstadoAtencion {
 
+    // Cada valor tiene: id (igual al de la tabla estado_atencion en MySQL), nombre para mostrar en pantalla
+
     AGENDADA(1, "Agendada"),
     REALIZADA(2, "Realizada"),
     CANCELADA(3, "Cancelada");
@@ -21,6 +23,8 @@ public enum EstadoAtencion {
     public String getNombre() {
         return nombre;
     }
+
+    // Convierte el número que viene de la base de datos (id_estado) en el valor del enum.
 
     public static EstadoAtencion desdeId(int id) {
         for (EstadoAtencion e : values()) {

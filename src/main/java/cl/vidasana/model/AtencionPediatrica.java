@@ -2,6 +2,8 @@ package cl.vidasana.model;
 
 import java.time.LocalDateTime;
 
+// Atención para pacientes menores de 15 años. Base $35.000; control de niño sano +$5.000; vacuna +$8.000.
+
 public class AtencionPediatrica extends Atencion {
 
     public static final String TIPO = "Pediátrica";
