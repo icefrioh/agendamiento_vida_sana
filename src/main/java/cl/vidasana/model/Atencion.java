@@ -2,16 +2,27 @@ package cl.vidasana.model;
 
 import java.time.LocalDateTime;
 
+// Clase base de las atenciones (pediátrica o adulto). Valida al crearse que el paciente y el
+// médico correspondan al tipo de atención, y calcula el precio con el descuento de la previsión.
+
 public abstract class Atencion {
+
+    // Edad desde la que un paciente deja de ser pediátrico. Si cambia, se modifica solo aquí.
 
     public static final int EDAD_LIMITE_PEDIATRIA = 15;
 
     private int id;
+
+    // Paciente, médico, fecha y motivo son final: no cambian después de crear la atención,
+    // así nadie puede saltarse las validaciones. Para editar se crea una atención nueva con el mismo id.
+
     private final Paciente paciente;
     private final Medico medico;
     private final LocalDateTime fechaHora;
     private final String motivo;
     private EstadoAtencion estado;
+
+    // Revisa que no falten datos, deja la atención en estado Agendada y valida paciente y médico.
 
     protected Atencion(Paciente paciente, Medico medico, LocalDateTime fechaHora, String motivo) {
         if (paciente == null) {
@@ -35,6 +46,9 @@ public abstract class Atencion {
         validarMedico();
     }
 
+    // Valida que la edad del paciente el día de la atención corresponda al tipo:
+    // pediátrica solo para menores de 15 años, adulto para 15 o más. Si no, lanza un error.
+
     private void validarPaciente() {
         int edad = paciente.calcularEdad(fechaHora.toLocalDate());
         if (esPediatrica() && edad >= EDAD_LIMITE_PEDIATRIA) {
@@ -46,6 +60,9 @@ public abstract class Atencion {
                     + EDAD_LIMITE_PEDIATRIA + " años o más (el paciente tiene " + edad + ").");
         }
     }
+
+    // Valida que el médico atienda el público de esta atención (usa atiendePediatria / atiendeAdultos de Medico).
+    // Si no corresponde, lanza un error.
 
     private void validarMedico() {
         if (esPediatrica() && !medico.atiendePediatria()) {
@@ -94,11 +111,15 @@ public abstract class Atencion {
         this.estado = estado;
     }
 
+    // Precio final: subtotal (lo calcula cada subtipo) menos el descuento de la previsión del paciente.
+
     public double calcularPrecio() {
         double subtotal = calcularSubtotal();
         double descuento = subtotal * paciente.getPrevision().getDescuento();
         return Math.round(subtotal - descuento);
     }
+
+    // Métodos que cada subtipo (AtencionPediatrica / AtencionAdulto) debe implementar a su manera.
 
     public abstract boolean esPediatrica();
 

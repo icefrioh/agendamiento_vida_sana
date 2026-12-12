@@ -2,6 +2,8 @@ package cl.vidasana.model;
 
 import java.time.LocalDateTime;
 
+// Atención para pacientes de 15 años o más. Base $30.000; examen +$20.000; urgencia +40% de la base.
+
 public class AtencionAdulto extends Atencion {
 
     public static final String TIPO = "Adulto";
