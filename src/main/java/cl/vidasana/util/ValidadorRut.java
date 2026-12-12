@@ -5,12 +5,18 @@ public final class ValidadorRut {
     private ValidadorRut() {
     }
 
+    // Deja el RUT en un formato único: sin puntos ni espacios y con la K en mayúscula.
+    // Ej: "12.345.678-k" -> "12345678-K".
+
     public static String normalizar(String rut) {
         if (rut == null) {
             return "";
         }
         return rut.replace(".", "").replace(" ", "").trim().toUpperCase();
     }
+
+    // Revisa si un RUT es válido: primero el formato (7 u 8 números, guion y número o K)
+    // y después que el dígito verificador coincida con el calculado.
 
     public static boolean esValido(String rut) {
         String limpio = normalizar(rut);
@@ -22,6 +28,11 @@ public final class ValidadorRut {
         char digitoIngresado = partes[1].charAt(0);
         return calcularDigitoVerificador(numero) == digitoIngresado;
     }
+
+    // Calcula el dígito verificador con el algoritmo módulo 11.
+    // Toma los dígitos desde el último (% 10), los multiplica por la serie 2..7, los suma
+    // y hace 11 - (suma % 11). Si da 11 devuelve '0' y si da 10 devuelve 'K'.
+
 
     public static char calcularDigitoVerificador(int numero) {
         int suma = 0;
