@@ -5,6 +5,9 @@ import cl.vidasana.util.ValidadorRut;
 import java.time.LocalDate;
 import java.time.Period;
 
+// Paciente de la clínica. Los setters validan cada dato y lanzan IllegalArgumentException si es inválido.
+
+
 public class Paciente {
 
     private int id;
@@ -36,6 +39,9 @@ public class Paciente {
     public String getRut() {
         return rut;
     }
+
+    // Valida el RUT con ValidadorRut y lo guarda normalizado (sin puntos y con K mayúscula).
+
 
     public void setRut(String rut) {
         if (!ValidadorRut.esValido(rut)) {
@@ -91,9 +97,13 @@ public class Paciente {
         this.telefono = telefono.trim();
     }
 
+    // Edad en años cumplidos a una fecha dada. Se usa para validar el tipo de atención según su fecha.
+
     public int calcularEdad(LocalDate fecha) {
         return Period.between(fechaNacimiento, fecha).getYears();
     }
+
+    // Edad actual (a la fecha de hoy). Se muestra en la tabla de pacientes.
 
     public int calcularEdad() {
         return calcularEdad(LocalDate.now());

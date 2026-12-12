@@ -1,5 +1,9 @@
 package cl.vidasana.model;
 
+// Médico de la clínica. Su público indica si atiende adultos, pediatría o ambos.
+// Si se intenta agendar una atención que no corresponde a su público, Atencion lo rechaza con un error.
+
+
 public class Medico {
 
     private int id;
@@ -57,9 +61,14 @@ public class Medico {
         this.publico = publico;
     }
 
+    // Indica si el médico puede atender pacientes pediátricos (público PEDIATRIA o AMBOS).
+    // Lo usa Atencion para validar que el médico corresponda al tipo de atención.
+
     public boolean atiendePediatria() {
         return publico == PublicoMedico.PEDIATRIA || publico == PublicoMedico.AMBOS;
     }
+
+    // Indica si el médico puede atender pacientes adultos (público ADULTOS o AMBOS).
 
     public boolean atiendeAdultos() {
         return publico == PublicoMedico.ADULTOS || publico == PublicoMedico.AMBOS;
