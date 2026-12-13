@@ -6,14 +6,14 @@ public final class FabricaDAO {
     }
 
     public static PacienteDAO pacienteDAO() {
-        return null;
+        return new PacienteDAOMySQL();
     }
 
     public static MedicoDAO medicoDAO() {
-        return null;
+        return new MedicoDAOMySQL();
     }
 
     public static AtencionDAO atencionDAO() {
-        return null;
+        return new AtencionDAOMySQL();
     }
 }
